@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I'm Rahul Verma, a software engineer in London. Interested in reliable systems, better developer tools and practical uses of AI.">
-  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131916" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Rahul Verma is a software engineer in London.">
+  <meta name="theme-color" content="#f7f6f2">
   <title>Rahul Verma</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rahul Verma">
-  <meta property="og:description" content="Software engineer in London. Reliable systems, better developer tools and practical AI.">
+  <meta property="og:description" content="Rahul Verma is a software engineer in London.">
   <meta property="og:image" content="https://rahul2999.github.io/website/rahul.png">
   <meta property="og:image:alt" content="Illustration of Rahul Verma">
   <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Machine-readable portfolio">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
       --paper: #f7f6f2;
       --ink: #23342a;
       --muted: #59655d;
@@ -29,6 +29,36 @@
     .page { width: min(600px, calc(100% - 2 * clamp(20px, 6vw, 56px))); margin: 0 auto; }
     header, footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     header { padding: clamp(22px, 4vw, 42px) 0 12px; border-bottom: 1px solid var(--line); }
+    body { padding-bottom: 64px; }
+    .view-switch { position: fixed; z-index: 2; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 3px; background: var(--paper); border: 1px solid var(--line); padding: 3px; border-radius: 22px; box-shadow: 0 2px 12px #0002; font: .75rem/1.4 system-ui, sans-serif; }
+    .view-switch a { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 3px 8px; text-decoration: none; border-radius: 16px; }
+    .view-switch a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+    .view-switch a[aria-current="page"]::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .view-switch kbd { padding-inline: 3px; color: var(--muted); }
+    @media (pointer: coarse) { .view-switch kbd { display: none; } }
+    body.machine-mode { --paper: #101010; --ink: #fffdfa; --muted: #a3a5ac; --green: var(--ink); --line: #303030; color-scheme: dark; }
+    .machine-mode .page { width: min(720px, 100%); min-height: 100vh; border-inline: 1px solid var(--line); padding-inline: clamp(18px, 4vw, 32px); }
+    .machine-mode header, .machine-mode footer { display: none; }
+    #machine-view { padding-top: clamp(24px, 5vw, 60px); font-family: ui-monospace, monospace; }
+    .machine-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    .machine-meta { flex: 1 1 16rem; }
+    .machine-meta p { margin: 5px 0 0; font-size: .76rem; color: var(--muted); }
+    .machine-toolbar h1 { margin-bottom: 4px; }
+    .machine-toolbar a { font-size: .78rem; }
+    .machine-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .machine-actions a, .machine-actions button {
+      display: inline-flex; align-items: center; min-height: 30px; padding: 4px 9px;
+      border: 1px solid var(--line); border-radius: 5px; background: transparent;
+      color: var(--ink); font: .76rem/1.4 system-ui, sans-serif; text-decoration: none; cursor: pointer;
+    }
+    .machine-actions button { border-color: var(--muted); }
+    .machine-actions :is(a, button):hover { background: #252525; }
+    .machine-text { white-space: pre-wrap; overflow-wrap: anywhere; font: .82rem/1.6 ui-monospace, monospace; }
+    .machine-text { color: #c5c7cd; }
+    .machine-text a { color: var(--muted); }
+    .machine-text a:hover { color: var(--ink); }
+    .typing-preview::after { content: ""; display: inline-block; width: .6em; height: 1em; background: var(--ink); vertical-align: -.12em; }
+    .machine-heading { color: var(--green); font-weight: 700; }
     .portrait { display: block; border-radius: 12px; }
     .location, footer { font-size: .78rem; color: var(--muted); }
     .location { display: flex; align-items: center; gap: 9px; }
@@ -89,20 +119,6 @@
       }
       [aria-labelledby="education"] .brand { white-space: normal; }
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #45473b;
-        --ink: #f4f0df;
-        --muted: #d0d1bd;
-        --green: #dfdfaa;
-        --line: #686a59;
-        --body-text: #e5e5d6;
-      }
-      .intro, .entry p { color: var(--body-text); }
-      .entry .stack, .update-stamp time { color: var(--muted); }
-      a { text-decoration-color: #acad89; }
-      a:hover, a:focus-visible { text-decoration-color: currentColor; }
-    }
   </style>
 </head>
 <body>
@@ -114,7 +130,7 @@
         <span class="clock"><span class="tick" id="tick" aria-hidden="true" hidden></span><time id="local-time" aria-label="Current time in London"></time></span>
       </div>
     </header>
-    <main>
+    <main id="human-view">
       <h1>Rahul Verma</h1>
       <p class="intro">Software engineer building payments systems.</p>
       <a class="connect" href="https://www.linkedin.com/in/1rv" target="_blank" rel="noopener noreferrer"><img class="brand-icon" src="brands/linkedin.png" width="16" height="16" alt=""> LinkedIn <span aria-hidden="true">↗</span></a>
@@ -175,12 +191,147 @@
       </section>
 
     </main>
+    <main id="machine-view" hidden>
+      <div class="machine-toolbar">
+        <div class="machine-meta">
+          <h1>Rahul Verma</h1>
+          <a href="./">rahulbits.com</a>
+          <p>Rendered as Markdown for agents. The same content as the designed page, in reading order.</p>
+        </div>
+        <div class="machine-actions">
+          <a href="llms.txt">Raw Markdown</a>
+          <button id="copy-markdown" type="button" disabled>Copy Markdown</button>
+        </div>
+      </div>
+      <span id="copy-status" role="status" class="visually-hidden"></span>
+      <pre class="machine-text"></pre>
+    </main>
     <footer>
       <span>© 2026 Rahul Verma</span>
       <span id="last-updated" class="update-stamp"><span class="visually-hidden">Last updated </span><time datetime="2026-11-28">28 November 2026</time></span>
     </footer>
+      <nav class="view-switch" aria-label="Portfolio format">
+        <a href="./" aria-current="page">Human</a>
+        <a id="machine-link" href="llms.txt">Machine</a>
+        <kbd aria-hidden="true">⇧M</kbd>
+      </nav>
+
   </div>
   <script>
+    function animateEntrance(output, markdown) {
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      if (motion.matches || !markdown.length) return;
+      const preview = document.createElement('pre');
+      preview.className = 'machine-text typing-preview';
+      preview.setAttribute('aria-hidden', 'true');
+      output.before(preview);
+      output.classList.add('visually-hidden');
+      const listeners = new AbortController();
+      let frame;
+      function finish() {
+        cancelAnimationFrame(frame);
+        preview.remove();
+        output.classList.remove('visually-hidden');
+        listeners.abort();
+      }
+      for (const event of ['scroll', 'keydown', 'pointerdown', 'pagehide']) {
+        window.addEventListener(event, finish, { passive: true, signal: listeners.signal });
+      }
+      motion.addEventListener('change', finish, { signal: listeners.signal });
+      const start = performance.now();
+      function type(now) {
+        const progress = Math.max(0, (now - start) / 1500);
+        const count = Math.floor(1600 * progress ** 1.7);
+        if (progress >= 1 || count >= markdown.length || preview.getBoundingClientRect().bottom >= innerHeight) {
+          finish();
+          return;
+        }
+        preview.textContent = markdown.slice(0, count);
+        frame = requestAnimationFrame(type);
+      }
+      frame = requestAnimationFrame(type);
+    }
+    (async () => {
+      const link = document.getElementById('machine-link');
+      link.href = '?view=machine';
+      const machineActive = new URLSearchParams(location.search).get('view') === 'machine';
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'M' || !event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.repeat ||
+            event.target.isContentEditable || event.target.closest('input, textarea, select')) return;
+        location.assign(machineActive ? './' : link.href);
+      });
+      if (!machineActive) return;
+      document.body.classList.add('machine-mode');
+      document.querySelector('meta[name="theme-color"]').content = '#101010';
+
+      const machine = document.getElementById('machine-view');
+      document.getElementById('human-view').hidden = true;
+      machine.hidden = false;
+      link.previousElementSibling.removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'page');
+      const output = machine.querySelector('pre');
+      try {
+        const response = await fetch('llms.txt');
+        if (!response.ok) throw new Error();
+        const markdown = await response.text();
+        const tokens = markdown.split(/^(#{1,6} .+)$|(https?:\/\/[^\s)]+)|^(Last updated: [^\n]+)$|^(Time zone: Europe\/London)$/gm);
+        for (const token of tokens) {
+          if (!token) continue;
+          if (/^https?:\/\//.test(token)) {
+            const anchor = document.createElement('a');
+            anchor.href = token;
+            anchor.textContent = token;
+            output.append(anchor);
+          } else if (token === 'Time zone: Europe/London') {
+            const clock = document.getElementById('local-time').cloneNode(true);
+            clock.id = 'machine-clock';
+            output.append('Current time in London: ', clock);
+          } else if (token.startsWith('Last updated: ')) {
+            const date = document.querySelector('#last-updated time').cloneNode(true);
+            date.id = 'machine-date';
+            output.append('Last updated: ', date);
+          } else if (/^#{1,6} /.test(token)) {
+            const heading = document.createElement('span');
+            heading.className = 'machine-heading';
+            for (const part of token.split(/(https?:\/\/[^\s)]+)/)) {
+              if (/^https?:\/\//.test(part)) {
+                const anchor = document.createElement('a');
+                anchor.href = part;
+                anchor.textContent = part;
+                heading.append(anchor);
+              } else {
+                heading.append(part);
+              }
+            }
+            output.append(heading);
+          } else {
+            output.append(token);
+          }
+        }
+        if (location.hash === '#machine-date') {
+          document.getElementById('machine-date')?.scrollIntoView({ block: 'center' });
+        } else {
+          animateEntrance(output, output.textContent);
+        }
+        const copy = document.getElementById('copy-markdown');
+        const status = document.getElementById('copy-status');
+        copy.disabled = false;
+        copy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(output.textContent);
+            copy.textContent = 'Copied';
+            status.textContent = 'Markdown copied to clipboard.';
+          } catch {
+            const selection = window.getSelection();
+            selection.selectAllChildren(output);
+            status.classList.remove('visually-hidden');
+            status.textContent = 'Text selected. Use your device’s Copy command.';
+          }
+        });
+      } catch {
+        output.textContent = 'Could not load the machine view. Use the plain-text link above to retry.';
+      }
+    })();
     (() => {
       const display = document.getElementById('local-time');
       const tick = document.getElementById('tick');
@@ -192,6 +343,11 @@
         const now = new Date();
         display.textContent = formatter.format(now);
         display.dateTime = now.toISOString();
+        const machineClock = document.getElementById('machine-clock');
+        if (machineClock) {
+          machineClock.textContent = display.textContent;
+          machineClock.dateTime = display.dateTime;
+        }
         tick.hidden = false;
         tick.dataset.tick = reducedMotion.matches || now.getSeconds() % 2 === 0 ? 'even' : 'odd';
       }
@@ -201,7 +357,7 @@
     (async () => {
       const date = document.querySelector('#last-updated time');
       const endpoint = 'https://api.github.com/repos/rahul2999/website/commits';
-      const sitePaths = ['index.html', 'favicon.ico', 'rahul.png', 'brands'];
+      const sitePaths = ['index.html', 'favicon.ico', 'rahul.png', 'brands', 'llms.txt'];
 
       try {
         const commits = await Promise.all(sitePaths.map(async path => {
@@ -227,6 +383,11 @@
         const parts = Object.fromEntries(isoFormatter.formatToParts(latest).map(({ type, value }) => [type, value]));
         date.dateTime = `${parts.year}-${parts.month}-${parts.day}`;
         date.textContent = formatter.format(latest);
+        const machineDate = document.getElementById('machine-date');
+        if (machineDate) {
+          machineDate.dateTime = date.dateTime;
+          machineDate.textContent = date.textContent;
+        }
       } catch {
         // Keep the embedded commit date when GitHub is unavailable.
       }
