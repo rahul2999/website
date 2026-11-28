@@ -17,124 +17,149 @@
   <style>
     :root {
       color-scheme: light dark;
-      --background: #f7f6f2;
-      --text: #24352d;
-      --muted: #59645d;
-      --accent: #315e45;
-      --line: #dcded5;
-      --hover: #e9eee5;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
+      --paper: #f7f6f2;
+      --ink: #23342a;
+      --muted: #59655d;
+      --green: #315e45;
+      --line: #d8ded5;
+      font-family: system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--background); color: var(--text); }
-    .page { width: min(calc(100% - 2 * clamp(20px, 4vw, 32px)), 700px); margin: 0 auto; }
-    p, h1, h2, h3 { overflow-wrap: break-word; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding-top: clamp(28px, 5vw, 56px); }
-    .identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .portrait { display: block; width: 46px; height: 48px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
-    .name { font-size: .94rem; font-weight: 600; letter-spacing: -.02em; }
-    .location { display: grid; justify-items: end; gap: 5px; margin-left: auto; color: var(--muted); font-size: .8rem; }
-    .clock { display: flex; align-items: center; gap: 7px; font-size: .72rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .tick { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-    .tick[data-tick="odd"] { opacity: .35; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-    .experience { display: block; }
-    .experience > li { display: block; position: relative; padding-left: 18px; }
-    .experience > li::before { position: absolute; left: 0; top: 11px; }
-    .experience > li + li { margin-top: 32px; }
-    .role-meta { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
-    .role-meta a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 550; }
-    .role-date { color: var(--muted); font-size: .78rem; white-space: nowrap; }
-    .experience h3 { margin: 8px 0 10px; font-size: .98rem; line-height: 1.5; font-weight: 550; letter-spacing: -.015em; }
-    .experience p { margin: 0; font-size: .9rem; color: var(--muted); }
-    .experience p + p { margin-top: 8px; }
-    .experience .team { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
-    .team strong { font-weight: 550; }
-    .experience p a { color: var(--accent); text-underline-offset: 3px; }
-    .experience .technologies { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: .76rem; line-height: 1.7; }
-    .technologies span { white-space: nowrap; }
-    main { padding: clamp(48px, 7vw, 80px) 0 clamp(40px, 6vw, 64px); }
-    h1 { margin: 0 0 clamp(20px, 3vw, 28px); font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1.12; font-weight: 550; letter-spacing: -.055em; }
-    h1 span { color: var(--accent); }
-    .intro { max-width: 620px; font-size: clamp(1.1rem, 2.7vw, 1.25rem); line-height: 1.75; letter-spacing: -.012em; }
-    .intro p { margin: 0; }
-    .intro p + p { margin-top: 16px; color: var(--muted); }
-    section { margin-top: clamp(32px, 5vw, 48px); }
-    h2 { margin: 0 0 18px; font-size: .73rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
-    ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 20px; padding: 0; margin: 0; list-style: none; }
-    li { display: flex; align-items: baseline; gap: 10px; font-size: .94rem; line-height: 1.7; }
-    li::before { content: ""; width: 4px; height: 4px; flex: 0 0 4px; align-self: center; border-radius: 50%; background: var(--accent); }
-    .connect { margin-top: clamp(32px, 5vw, 48px); display: inline-flex; align-items: center; gap: 24px; padding: 12px 0; color: var(--accent); border-bottom: 1px solid var(--accent); text-decoration: none; font-size: .98rem; font-weight: 550; }
-    .connect:hover { background: var(--hover); }
-    .connect:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
-    .connect svg { width: 17px; height: 17px; }
-    footer { padding: 20px 0 clamp(28px, 4vw, 40px); border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
-    ::selection { color: var(--background); background: var(--accent); }
-    @media (max-width: 540px) {
-      .role-meta, .experience .team { flex-direction: column; align-items: flex-start; gap: 4px; }
-      .location { font-size: .75rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+    .page { width: min(600px, calc(100% - 2 * clamp(20px, 6vw, 56px))); margin: 0 auto; }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    header { padding: clamp(22px, 4vw, 42px) 0 12px; border-bottom: 1px solid var(--line); }
+    .portrait { display: block; border-radius: 12px; }
+    .location, footer { font-size: .78rem; color: var(--muted); }
+    .location { display: flex; align-items: center; gap: 9px; }
+    .clock { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+    .tick { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+    .tick[data-tick="odd"] { opacity: .4; }
+    main { padding: 18px 0 22px; }
+    h1 { margin: 0; font-size: 1.32rem; font-weight: 650; line-height: 1.25; letter-spacing: -.025em; }
+    .intro { margin: 6px 0 2px; max-width: 62ch; font-size: .94rem; color: var(--muted); }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .brand { white-space: nowrap; }
+    .brand-icon { object-fit: contain; vertical-align: -.18em; border-radius: 3px; }
+    .connect { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; font-size: .88rem; font-weight: 600; }
+    section { margin-top: clamp(16px, 3vw, 24px); }
+    h2 { margin: 0 0 9px; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+    .entry { border-top: 1px solid var(--line); padding: 7px 0 0; }
+    .entry + .entry { margin-top: 10px; }
+    .entry-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; }
+    h3 { font-size: .97rem; margin: 0; font-weight: 650; }
+    .date { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+    .entry p { margin: 3px 0 0; color: var(--muted); font-size: .91rem; }
+    details { margin-top: 2px; }
+    summary { cursor: pointer; width: fit-content; min-height: 28px; padding-block: 3px; color: var(--green); font-size: .83rem; }
+    .details-body { border-left: 1px solid var(--line); padding: 2px 12px 6px; }
+    .entry .stack { font-size: .8rem; }
+    .update-stamp { font-size: .7rem; }
+    .update-stamp:not([hidden]) { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .update-stamp time {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-block: 2px;
+      color: var(--ink);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
-    @media (max-width: 340px) {
-      .identity { gap: 9px; }
-      .portrait { width: 38px; height: 40px; }
-      .name { font-size: .88rem; }
-      header { column-gap: 12px; }
+    .update-stamp time::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, var(--paper) 14%, transparent 16% 35%, var(--paper) 38% 42%, transparent 45%),
+        repeating-conic-gradient(from 10deg, transparent 0deg 10deg, var(--paper) 11deg 17deg),
+        conic-gradient(#99773f, #67958a, #8989b0, #99773f);
+    }
+    footer { border-top: 1px solid var(--line); padding: 18px 0 30px; }
+    @media (max-width: 460px) {
+      .entry-head { flex-direction: column; }
     }
     @media (prefers-color-scheme: dark) {
-      :root { --background: #131916; --text: #e9eee7; --muted: #a9b5ac; --accent: #afd4b7; --line: #303e34; --hover: #202d24; }
+      :root { --paper: #131916; --ink: #e9eee7; --muted: #a9b5ac; --green: #afd4b7; --line: #36443b; }
     }
   </style>
 </head>
 <body>
   <div class="page">
     <header>
-      <div class="identity">
-        <img class="portrait" src="rahul.png" alt="Illustration of Rahul" width="46" height="48">
-        <span class="name">Rahul Verma</span>
+      <img class="portrait" src="rahul.png" alt="Illustration of Rahul" width="36" height="38">
+      <div class="location">
+        <span>London, UK</span>
+        <span class="clock"><span class="tick" id="tick" aria-hidden="true" hidden></span><time id="local-time" aria-label="Current time in London"></time></span>
       </div>
-      <div class="location"><span>London, UK</span><span class="clock"><span class="tick" id="tick" aria-hidden="true" hidden></span><time id="local-time" aria-label="Current time in London"></time></span></div>
     </header>
     <main>
-      <h1>Hi, I’m <span>Rahul.</span></h1>
-      <div class="intro">
-        <p>I’m a software engineer who enjoys making complex systems easier to build, run and understand.</p>
-        <p>Currently, I work on the Embedded Payments platform team at JPMorganChase, exploring how AI can make everyday engineering work better.</p>
-      </div>
-      <section aria-labelledby="interests">
-        <h2 id="interests">Currently curious about</h2>
-        <ul>
-          <li>Reliable systems</li>
-          <li>Better developer tools</li>
-          <li>Practical uses of AI</li>
-        </ul>
+      <h1>Rahul Verma</h1>
+      <p class="intro">Software engineer building payments systems.</p>
+      <a class="connect" href="https://www.linkedin.com/in/1rv" target="_blank" rel="noopener noreferrer"><img class="brand-icon" src="brands/linkedin.png" width="16" height="16" alt=""> LinkedIn <span aria-hidden="true">↗</span></a>
+
+      <section aria-labelledby="current">
+        <h2 id="current">Current work</h2>
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Lead Software Engineer, VP · <a class="brand" href="https://www.jpmorganchase.com/"><img class="brand-icon" src="brands/jpmc.png" width="16" height="16" alt=""> JPMorganChase</a></h3>
+            <span class="date"><time datetime="2021-07">Jul 2021</time> – Present</span>
+          </div>
+          <p>On the Embedded Payments platform team since August 2026, exploring how AI can improve engineering workflows, code and tests.</p>
+          <details>
+            <summary>Technologies</summary>
+            <div class="details-body"><p class="stack">Java · Spring Boot · gRPC · AWS · Kubernetes · PostgreSQL · Python · SQL · Docker · Terraform · CI/CD · Datadog</p></div>
+          </details>
+        </article>
       </section>
-      <section aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Experience</h2>
-        <ul class="experience">
-          <li>
-            <div class="role-meta"><a href="https://www.jpmorganchase.com/" target="_blank" rel="noopener noreferrer">JPMorganChase</a><span class="role-date"><time datetime="2021-07">Jul 2021</time> – Present</span></div>
-            <h3>Lead Software Engineer, VP</h3>
-            <p class="team"><strong>Embedded Payments · Platform team</strong><span class="role-date"><time datetime="2026-08">Aug 2026</time> – Present</span></p>
-            <p>Previously built <a href="https://developer.payments.jpmorgan.com/docs/commerce/online-payments/capabilities/checkout" target="_blank" rel="noopener noreferrer">Checkout</a>, a merchant payments platform.</p>
-            <p class="technologies"><span>Java</span><span>Spring Boot</span><span>gRPC</span><span>AWS</span><span>Kubernetes</span><span>PostgreSQL</span><span>Python</span><span>SQL</span><span>Docker</span><span>Terraform</span><span>CI/CD</span><span>Datadog</span></p>
-          </li>
-          <li>
-            <div class="role-meta"><a href="https://www.verint.com/" target="_blank" rel="noopener noreferrer">Verint</a><span class="role-date"><time datetime="2019-07">Jul 2019</time> – <time datetime="2020-06">Jun 2020</time></span></div>
-            <h3>Software Engineer · Industrial Placement</h3>
-            <p>Worked on Verint Automated Verification.</p>
-            <p class="technologies"><span>C#</span><span>Angular</span><span>MongoDB</span><span>Jenkins</span></p>
-          </li>
-        </ul>
+
+      <section aria-labelledby="previous">
+        <h2 id="previous">Earlier work</h2>
+        <article class="entry">
+          <div class="entry-head">
+            <h3><a href="https://developer.payments.jpmorgan.com/docs/commerce/online-payments/capabilities/checkout">Checkout</a></h3>
+            <span class="date">JPMorganChase</span>
+          </div>
+          <p>Helped build a merchant payments platform.</p>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Software Engineer, Industrial Placement · <a class="brand" href="https://www.verint.com/"><img class="brand-icon" src="brands/verint.png" width="16" height="16" alt=""> Verint</a></h3>
+            <span class="date"><time datetime="2019-07">Jul 2019</time> – <time datetime="2020-06">Jun 2020</time></span>
+          </div>
+          <p>Worked on Verint Automated Verification.</p>
+          <details>
+            <summary>Technologies</summary>
+            <div class="details-body"><p class="stack">C# · Angular · MongoDB · Jenkins</p></div>
+          </details>
+        </article>
       </section>
-      <a class="connect" href="https://www.linkedin.com/in/1rv" target="_blank" rel="noopener noreferrer">
-        Connect on LinkedIn
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
-      </a>
+
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <article class="entry">
+          <div class="entry-head">
+            <h3><a class="brand" href="https://www.exeter.ac.uk/"><img class="brand-icon" src="brands/exeter.png" width="16" height="16" alt=""> University of Exeter</a></h3>
+            <span class="date">2024–2026</span>
+          </div>
+          <p>MSc Digital &amp; Technology Solutions (Data Analytics)</p>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <h3><a class="brand" href="https://www.port.ac.uk/"><img class="brand-icon" src="brands/portsmouth.png" width="16" height="16" alt=""> University of Portsmouth</a></h3>
+            <span class="date">2017–2021</span>
+          </div>
+          <p>BSc (Hons) Software Engineering</p>
+        </article>
+      </section>
+
     </main>
-    <footer>© 2026 Rahul Verma</footer>
+    <footer>
+      <span>© 2026 Rahul Verma</span>
+      <span id="last-updated" class="update-stamp" hidden></span>
+    </footer>
   </div>
   <script>
     (() => {
@@ -153,6 +178,42 @@
       }
       updateTime();
       setInterval(updateTime, 1000);
+    })();
+    (async () => {
+      const footer = document.getElementById('last-updated');
+      const endpoint = 'https://api.github.com/repos/rahul2999/website/commits';
+      const sitePaths = ['index.html', 'favicon.ico', 'rahul.png', 'brands'];
+
+      try {
+        const commits = await Promise.all(sitePaths.map(async path => {
+          const query = new URLSearchParams({ sha: 'main', path, per_page: '1' });
+          const response = await fetch(`${endpoint}?${query}`, { signal: AbortSignal.timeout(5000) });
+          if (!response.ok) throw new Error('Commit history is unavailable');
+          const [latest] = await response.json();
+          return latest;
+        }));
+        const [latestCommit] = commits.filter(Boolean).sort((a, b) =>
+          Date.parse(b.commit.committer.date) - Date.parse(a.commit.committer.date)
+        );
+        if (!latestCommit) return;
+        const latest = Date.parse(latestCommit.commit.committer.date);
+        if (!Number.isFinite(latest)) return;
+
+        const formatter = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/London', day: 'numeric', month: 'long', year: 'numeric'
+        });
+        const isoFormatter = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'
+        });
+        const parts = Object.fromEntries(isoFormatter.formatToParts(latest).map(({ type, value }) => [type, value]));
+        const date = document.createElement('time');
+        date.dateTime = `${parts.year}-${parts.month}-${parts.day}`;
+        date.textContent = formatter.format(latest);
+        footer.replaceChildren('Last updated', date);
+        footer.hidden = false;
+      } catch {
+        // Leave the date hidden if GitHub cannot supply it.
+      }
     })();
   </script>
 </body>
