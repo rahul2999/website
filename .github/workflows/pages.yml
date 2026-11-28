@@ -24,8 +24,8 @@ jobs:
       - uses: actions/configure-pages@v6
       - name: Build portfolio
         run: python3 scripts/portfolio.py --build _site
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
