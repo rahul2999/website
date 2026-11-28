@@ -56,7 +56,8 @@
     summary { cursor: pointer; width: fit-content; min-height: 28px; padding-block: 3px; color: var(--green); font-size: .83rem; }
     .details-body { border-left: 1px solid var(--line); padding: 2px 12px 6px; }
     .entry .stack { font-size: .8rem; }
-    .update-stamp { font-size: .7rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .update-stamp { font-size: .603rem; }
     .update-stamp:not([hidden]) { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 7px; }
     .update-stamp time {
       display: inline-flex;
@@ -79,7 +80,14 @@
     }
     footer { border-top: 1px solid var(--line); padding: 18px 0 30px; }
     @media (max-width: 460px) {
+      :root { font-size: 95%; }
       .entry-head { flex-direction: column; }
+      [aria-labelledby="education"] .entry-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 10px;
+      }
+      [aria-labelledby="education"] .brand { white-space: normal; }
     }
     @media (prefers-color-scheme: dark) {
       :root { --paper: #131916; --ink: #e9eee7; --muted: #a9b5ac; --green: #afd4b7; --line: #36443b; }
@@ -104,10 +112,10 @@
         <h2 id="current">Current work</h2>
         <article class="entry">
           <div class="entry-head">
-            <h3>Lead Software Engineer, VP · <a class="brand" href="https://www.jpmorganchase.com/"><img class="brand-icon" src="brands/jpmc.png" width="16" height="16" alt=""> JPMorganChase</a></h3>
+            <h3>Vice President, Technology · <a class="brand" href="https://www.jpmorganchase.com/"><img class="brand-icon" src="brands/jpmc.png" width="16" height="16" alt=""> JPMorganChase</a></h3>
             <span class="date"><time datetime="2021-07">Jul 2021</time> – Present</span>
           </div>
-          <p>On the Embedded Payments platform team since August 2026, exploring how AI can improve engineering workflows, code and tests.</p>
+          <p>I joined the Embedded Payments platform team in August 2026. I’m helping the team integrate AI agents into how we write and test code.</p>
           <details>
             <summary>Technologies</summary>
             <div class="details-body"><p class="stack">Java · Spring Boot · gRPC · AWS · Kubernetes · PostgreSQL · Python · SQL · Docker · Terraform · CI/CD · Datadog</p></div>
@@ -122,14 +130,14 @@
             <h3><a href="https://developer.payments.jpmorgan.com/docs/commerce/online-payments/capabilities/checkout">Checkout</a></h3>
             <span class="date">JPMorganChase</span>
           </div>
-          <p>Helped build a merchant payments platform.</p>
+          <p>Checkout is a merchant payments platform. I was one of the first 25 people on the team and a top contributor.</p>
         </article>
         <article class="entry">
           <div class="entry-head">
-            <h3>Software Engineer, Industrial Placement · <a class="brand" href="https://www.verint.com/"><img class="brand-icon" src="brands/verint.png" width="16" height="16" alt=""> Verint</a></h3>
+            <h3>Software Engineer · <a class="brand" href="https://www.verint.com/"><img class="brand-icon" src="brands/verint.png" width="16" height="16" alt=""> Verint</a></h3>
             <span class="date"><time datetime="2019-07">Jul 2019</time> – <time datetime="2020-06">Jun 2020</time></span>
           </div>
-          <p>Worked on Verint Automated Verification.</p>
+          <p>During my industrial placement, I worked on Verint Automated Verification.</p>
           <details>
             <summary>Technologies</summary>
             <div class="details-body"><p class="stack">C# · Angular · MongoDB · Jenkins</p></div>
@@ -158,7 +166,7 @@
     </main>
     <footer>
       <span>© 2026 Rahul Verma</span>
-      <span id="last-updated" class="update-stamp" hidden></span>
+      <span id="last-updated" class="update-stamp"><span class="visually-hidden">Last updated </span><time datetime="2026-11-28">28 November 2026</time></span>
     </footer>
   </div>
   <script>
@@ -180,7 +188,7 @@
       setInterval(updateTime, 1000);
     })();
     (async () => {
-      const footer = document.getElementById('last-updated');
+      const date = document.querySelector('#last-updated time');
       const endpoint = 'https://api.github.com/repos/rahul2999/website/commits';
       const sitePaths = ['index.html', 'favicon.ico', 'rahul.png', 'brands'];
 
@@ -197,7 +205,7 @@
         );
         if (!latestCommit) return;
         const latest = Date.parse(latestCommit.commit.committer.date);
-        if (!Number.isFinite(latest)) return;
+        if (!Number.isFinite(latest) || latest < Date.parse(date.dateTime)) return;
 
         const formatter = new Intl.DateTimeFormat('en-GB', {
           timeZone: 'Europe/London', day: 'numeric', month: 'long', year: 'numeric'
@@ -206,13 +214,10 @@
           timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'
         });
         const parts = Object.fromEntries(isoFormatter.formatToParts(latest).map(({ type, value }) => [type, value]));
-        const date = document.createElement('time');
         date.dateTime = `${parts.year}-${parts.month}-${parts.day}`;
         date.textContent = formatter.format(latest);
-        footer.replaceChildren('Last updated', date);
-        footer.hidden = false;
       } catch {
-        // Leave the date hidden if GitHub cannot supply it.
+        // Keep the embedded commit date when GitHub is unavailable.
       }
     })();
   </script>
