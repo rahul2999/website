@@ -17,15 +17,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/configure-pages@v6
       - name: Build portfolio
-        run: |
-          mkdir _site
-          git archive HEAD -- . ':!scripts' ':!.github' ':!.gitignore' | tar -x -C _site
-          python3 scripts/portfolio.py --root _site
-      - uses: actions/upload-pages-artifact@v3
+        run: python3 scripts/portfolio.py --build _site
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

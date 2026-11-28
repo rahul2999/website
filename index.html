@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rahul Verma">
   <meta property="og:description" content="Rahul Verma is a software engineer in London.">
-  <meta property="og:image" content="https://rahul2999.github.io/website/rahul.png">
+  <meta property="og:image" content="https://rahulbits.com/rahul.png">
   <meta property="og:image:alt" content="Illustration of Rahul Verma">
   <meta name="twitter:card" content="summary">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Machine-readable portfolio">
@@ -353,44 +353,6 @@
       }
       updateTime();
       setInterval(updateTime, 1000);
-    })();
-    (async () => {
-      const date = document.querySelector('#last-updated time');
-      const endpoint = 'https://api.github.com/repos/rahul2999/website/commits';
-      const sitePaths = ['index.html', 'favicon.ico', 'rahul.png', 'brands', 'llms.txt'];
-
-      try {
-        const commits = await Promise.all(sitePaths.map(async path => {
-          const query = new URLSearchParams({ sha: 'main', path, per_page: '1' });
-          const response = await fetch(`${endpoint}?${query}`, { signal: AbortSignal.timeout(5000) });
-          if (!response.ok) throw new Error('Commit history is unavailable');
-          const [latest] = await response.json();
-          return latest;
-        }));
-        const [latestCommit] = commits.filter(Boolean).sort((a, b) =>
-          Date.parse(b.commit.committer.date) - Date.parse(a.commit.committer.date)
-        );
-        if (!latestCommit) return;
-        const latest = Date.parse(latestCommit.commit.committer.date);
-        if (!Number.isFinite(latest) || latest < Date.parse(date.dateTime)) return;
-
-        const formatter = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Europe/London', day: 'numeric', month: 'long', year: 'numeric'
-        });
-        const isoFormatter = new Intl.DateTimeFormat('en-CA', {
-          timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'
-        });
-        const parts = Object.fromEntries(isoFormatter.formatToParts(latest).map(({ type, value }) => [type, value]));
-        date.dateTime = `${parts.year}-${parts.month}-${parts.day}`;
-        date.textContent = formatter.format(latest);
-        const machineDate = document.getElementById('machine-date');
-        if (machineDate) {
-          machineDate.dateTime = date.dateTime;
-          machineDate.textContent = date.textContent;
-        }
-      } catch {
-        // Keep the embedded commit date when GitHub is unavailable.
-      }
     })();
   </script>
 </body>
