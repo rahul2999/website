@@ -1,14 +1,20 @@
 """Generate llms.txt from index.html, or serve a live preview with --serve PORT."""
 import argparse
 import re
+from datetime import datetime
 from functools import partial
+from io import BytesIO
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import shutil
+import subprocess
+from zoneinfo import ZoneInfo
 from urllib.parse import urljoin, urlsplit
 from xml.etree.ElementTree import TreeBuilder
 
 ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_FILES = ("index.html", "CNAME", "brands", "rahul.png", "favicon.ico")
 BASE = "https://rahulbits.com/"
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 
@@ -54,9 +60,9 @@ def render(node):
     return content
 
 
-def markdown(root):
+def markdown(source):
     parser = Document()
-    parser.feed((root / "index.html").read_text())
+    parser.feed(source)
     parser.close()
     tree = parser.tree.close()
     blocks = []
@@ -71,26 +77,67 @@ def markdown(root):
     return re.sub(r"\n{3,}", "\n\n", "\n".join(line.strip() for line in text.splitlines())).strip() + "\n"
 
 
+def dated_page(root):
+    source = (root / "index.html").read_text(encoding="utf-8")
+    stamp = subprocess.check_output(
+        ["git", "log", "-1", "--format=%ct", "--", *PUBLIC_FILES, "scripts/portfolio.py"],
+        cwd=root, text=True,
+    ).strip()
+    day = datetime.fromtimestamp(int(stamp), ZoneInfo("Europe/London")).date()
+    label = f"{day.day} {day:%B %Y}"
+    source, count = re.subn(
+        r'(<span id="last-updated"[^>]*>.*?<time datetime=")[^"]*(">)[^<]*(</time>)',
+        lambda m: f"{m[1]}{day.isoformat()}{m[2]}{label}{m[3]}",
+        source, flags=re.DOTALL,
+    )
+    if count != 1:
+        raise ValueError("Expected one last-updated date in the portfolio footer")
+    return source
+
+
+def build(root, output):
+    output.mkdir(parents=True, exist_ok=True)
+    if any(output.iterdir()):
+        raise ValueError("Build into an empty directory to avoid publishing stale files")
+    source = dated_page(root)
+    for name in PUBLIC_FILES:
+        if name == "index.html":
+            (output / name).write_text(source, encoding="utf-8")
+        elif (root / name).is_dir():
+            shutil.copytree(root / name, output / name)
+        else:
+            shutil.copy2(root / name, output / name)
+    (output / "llms.txt").write_text(markdown(source), encoding="utf-8")
+
+
 class Preview(SimpleHTTPRequestHandler):
-    def do_GET(self):
-        if urlsplit(self.path).path != "/llms.txt":
-            return super().do_GET()
-        data = markdown(Path(self.directory)).encode()
+    def send_head(self):
+        path = urlsplit(self.path).path
+        if path not in {"/", "/index.html", "/llms.txt"}:
+            return super().send_head()
+        source = dated_page(Path(self.directory))
+        raw = path == "/llms.txt"
+        data = (markdown(source) if raw else source).encode()
         self.send_response(200)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Type", ("text/plain" if raw else "text/html") + "; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
-        self.wfile.write(data)
+        return BytesIO(data)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serve", type=int, metavar="PORT")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--serve", type=int, metavar="PORT")
+    mode.add_argument("--build", type=Path, metavar="OUTPUT")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     if args.serve:
         handler = partial(Preview, directory=str(args.root))
         ThreadingHTTPServer(("127.0.0.1", args.serve), handler).serve_forever()
+    elif args.build:
+        build(args.root, args.build)
     else:
-        (args.root / "llms.txt").write_text(markdown(args.root))
+        source = (args.root / "index.html").read_text(encoding="utf-8")
+        (args.root / "llms.txt").write_text(markdown(source), encoding="utf-8")
