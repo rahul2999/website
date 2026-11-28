@@ -90,7 +90,18 @@
       [aria-labelledby="education"] .brand { white-space: normal; }
     }
     @media (prefers-color-scheme: dark) {
-      :root { --paper: #131916; --ink: #e9eee7; --muted: #a9b5ac; --green: #afd4b7; --line: #36443b; }
+      :root {
+        --paper: #45473b;
+        --ink: #f4f0df;
+        --muted: #d0d1bd;
+        --green: #dfdfaa;
+        --line: #686a59;
+        --body-text: #e5e5d6;
+      }
+      .intro, .entry p { color: var(--body-text); }
+      .entry .stack, .update-stamp time { color: var(--muted); }
+      a { text-decoration-color: #acad89; }
+      a:hover, a:focus-visible { text-decoration-color: currentColor; }
     }
   </style>
 </head>
