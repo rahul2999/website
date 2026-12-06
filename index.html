@@ -73,6 +73,7 @@
     a:focus-visible, summary:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
     .brand { white-space: nowrap; }
     .brand-icon { object-fit: contain; vertical-align: -.18em; border-radius: 3px; }
+    .profile-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
     .connect { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; font-size: .88rem; font-weight: 600; }
     section { margin-top: clamp(16px, 3vw, 24px); }
     h2 { margin: 0 0 9px; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
@@ -133,7 +134,10 @@
     <main id="human-view">
       <h1>Rahul Verma</h1>
       <p class="intro">Software engineer building payments systems.</p>
-      <a class="connect" href="https://www.linkedin.com/in/1rv" target="_blank" rel="noopener noreferrer"><img class="brand-icon" src="brands/linkedin.png" width="16" height="16" alt=""> LinkedIn <span aria-hidden="true">↗</span></a>
+      <div class="profile-links">
+        <a class="connect" href="https://www.linkedin.com/in/1rv" target="_blank" rel="noopener noreferrer"><img class="brand-icon" src="brands/linkedin.png" width="16" height="16" alt=""> LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="connect" href="https://github.com/rahul2999" target="_blank" rel="noopener noreferrer"><img class="brand-icon" src="brands/github.svg" width="16" height="16" alt=""> GitHub <span aria-hidden="true">↗</span></a>
+      </div>
 
       <section aria-labelledby="current">
         <h2 id="current">Current work</h2>
