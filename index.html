@@ -81,6 +81,7 @@
     .entry + .entry { margin-top: 10px; }
     .entry-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; }
     h3 { font-size: .97rem; margin: 0; font-weight: 650; }
+    .entry h4 { margin: 10px 0 0; font-size: .91rem; font-weight: 600; }
     .date { color: var(--muted); font-size: .78rem; white-space: nowrap; }
     .entry p { margin: 3px 0 0; color: var(--muted); font-size: .91rem; }
     details { margin-top: 2px; }
@@ -133,42 +134,35 @@
     </header>
     <main id="human-view">
       <h1>Rahul Verma</h1>
-      <p class="intro">Software engineer building payments systems.</p>
+      <p class="intro">Software engineer working on payments, distributed systems and AI agents.</p>
+      <p class="intro">Outside of work, I’m usually travelling, watching anime or tinkering with technology.</p>
       <div class="profile-links">
         <a class="connect" href="https://www.linkedin.com/in/1rv" target="_blank" rel="noopener noreferrer"><img class="brand-icon" src="brands/linkedin.png" width="16" height="16" alt=""> LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="connect" href="https://github.com/rahul2999" target="_blank" rel="noopener noreferrer"><img class="brand-icon" src="brands/github.svg" width="16" height="16" alt=""> GitHub <span aria-hidden="true">↗</span></a>
       </div>
 
       <section aria-labelledby="current">
-        <h2 id="current">Current work</h2>
+        <h2 id="current">Work</h2>
         <article class="entry">
           <div class="entry-head">
             <h3>Vice President, Technology · <a class="brand" href="https://www.jpmorganchase.com/"><img class="brand-icon" src="brands/jpmc.png" width="16" height="16" alt=""> JPMorganChase</a></h3>
             <span class="date"><time datetime="2021-07">Jul 2021</time> – Present</span>
           </div>
-          <p>I joined the Embedded Payments platform team in August 2026. I’m helping the team integrate AI agents into how we write and test code.</p>
+          <h4>Embedded Payments</h4>
+          <p>Since August 2026, I’ve been improving platform reliability and bringing AI agents into everyday engineering workflows.</p>
+          <h4 id="previous"><a href="https://developer.payments.jpmorgan.com/docs/commerce/online-payments/capabilities/checkout">Checkout</a></h4>
+          <p>I was one of the first 25 people on the Checkout team and a top contributor to the project, playing a key role in building a modular payments platform for merchants.</p>
           <details>
             <summary>Technologies</summary>
             <div class="details-body"><p class="stack">Java · Spring Boot · gRPC · AWS · Kubernetes · PostgreSQL · Python · SQL · Docker · Terraform · CI/CD · Datadog</p></div>
           </details>
-        </article>
-      </section>
-
-      <section aria-labelledby="previous">
-        <h2 id="previous">Earlier work</h2>
-        <article class="entry">
-          <div class="entry-head">
-            <h3><a href="https://developer.payments.jpmorgan.com/docs/commerce/online-payments/capabilities/checkout">Checkout</a></h3>
-            <span class="date">JPMorganChase</span>
-          </div>
-          <p>Checkout is a merchant payments platform. I was one of the first 25 people on the team and a top contributor.</p>
         </article>
         <article class="entry">
           <div class="entry-head">
             <h3>Software Engineer · <a class="brand" href="https://www.verint.com/"><img class="brand-icon" src="brands/verint.png" width="16" height="16" alt=""> Verint</a></h3>
             <span class="date"><time datetime="2019-07">Jul 2019</time> – <time datetime="2020-06">Jun 2020</time></span>
           </div>
-          <p>During my industrial placement, I worked on Verint Automated Verification.</p>
+          <p>Worked on Verint Automated Verification during my industrial placement.</p>
           <details>
             <summary>Technologies</summary>
             <div class="details-body"><p class="stack">C# · Angular · MongoDB · Jenkins</p></div>
