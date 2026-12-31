@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="description" content="Find Rahul Verma on Instagram, LinkedIn and GitHub." />
+    <link rel="canonical" href="https://rahulbits.com/links/" />
+    <link rel="icon" href="../favicon.ico" />
+    <meta property="og:title" content="Rahul Verma · Links" />
+    <meta property="og:description" content="Technology · Travel · Anime" />
+    <meta property="og:image" content="https://rahulbits.com/rahul.png" />
+    <meta property="og:url" content="https://rahulbits.com/links/" />
+    <title>Rahul Verma · Links</title>
+    <style>
+      :root {
+        --paper: #f7f6f2;
+        --ink: #23342a;
+        --green: #315e45;
+        --muted: #59655d;
+        --line: #d8ded5;
+        --width: min(100% - 40px, 430px);
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      main {
+        width: 100%;
+        padding: 24px 0 32px;
+        overflow: hidden;
+      }
+      header {
+        position: relative;
+        width: 100%;
+        height: clamp(166px, 41vw, 218px);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .city {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        width: clamp(446px, 119vw, 680px);
+        transform: translateX(-50%);
+        color: #66846f;
+        mask-image: linear-gradient(to right, transparent, #000 21% 79%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 21% 79%, transparent);
+      }
+      .portrait {
+        position: relative;
+        display: block;
+        width: clamp(99px, 25vw, 116px);
+        aspect-ratio: 1;
+        border: 5px solid var(--paper);
+        border-radius: 50%;
+        background: white;
+        object-fit: contain;
+        padding-top: 5px;
+      }
+      h1 {
+        font-size: clamp(30px, 7vw, 35px);
+        line-height: 1.15;
+        letter-spacing: -0.05em;
+        margin: 14px 0 8px;
+        font-weight: 690;
+      }
+      .place {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 520;
+      }
+      .place svg {
+        width: 14px;
+        height: 14px;
+      }
+      time {
+        font-variant-numeric: tabular-nums;
+      }
+      .bio {
+        margin: 17px auto 25px;
+        font-size: 16px;
+        letter-spacing: -0.018em;
+        line-height: 1.52;
+        max-width: min(92vw, 370px);
+        text-wrap: balance;
+      }
+      nav {
+        width: var(--width);
+        margin: auto;
+        display: grid;
+        gap: 12px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      nav a {
+        display: flex;
+        align-items: center;
+        padding: 16px 20px;
+        gap: 18px;
+        text-align: left;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fffefb;
+        box-shadow:
+          0 3px 5px #263a2905,
+          0 1px 1px #263a2904;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          border-color 0.2s;
+      }
+      nav a:hover {
+        border-color: #8ea899;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px #28422c0c;
+      }
+      nav a:active {
+        transform: translateY(0);
+        background: #f1f6ee;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 4px;
+      }
+      .icon {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+      }
+      strong {
+        font-size: 17px;
+        font-weight: 640;
+        letter-spacing: -0.03em;
+      }
+      small {
+        display: block;
+        color: var(--muted);
+        font-size: 13.5px;
+        letter-spacing: -0.01em;
+        margin-top: 1px;
+      }
+      .arrow {
+        width: 20px;
+        height: 20px;
+        margin-left: auto;
+        color: var(--green);
+      }
+      footer {
+        margin-top: 23px;
+      }
+      footer a {
+        font-size: 14px;
+        font-weight: 550;
+        display: inline-flex;
+        align-items: center;
+        padding: 10px;
+        gap: 8px;
+        color: var(--green);
+        letter-spacing: -0.015em;
+      }
+      footer a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      @media (max-width: 450px) {
+        main {
+          padding-top: 15px;
+          padding-bottom: 18px;
+        }
+        nav a {
+          padding: 14px 18px;
+          gap: 16px;
+        }
+        .bio {
+          font-size: 15.5px;
+        }
+        .icon {
+          width: 32px;
+          height: 32px;
+        }
+        footer {
+          margin-top: 18px;
+        }
+      }
+      @media (max-height: 730px) {
+        header {
+          height: 140px;
+        }
+        .city {
+          width: 440px;
+          bottom: 10px;
+        }
+        .portrait {
+          width: 90px;
+        }
+        h1 {
+          margin: 9px 0 5px;
+          font-size: 28px;
+        }
+        .bio {
+          margin: 12px auto 19px;
+        }
+        nav {
+          gap: 9px;
+        }
+        nav a {
+          padding-block: 11px;
+        }
+        footer {
+          margin-top: 11px;
+        }
+        main {
+          padding-block: 10px;
+        }
+      }
+      @media (min-width: 451px) and (max-height: 800px) {
+        main {
+          padding: 15px 0 20px;
+        }
+      }
+      @media (max-height: 610px) {
+        main {
+          padding: 4px 0;
+        }
+        header {
+          height: 124px;
+        }
+        .portrait {
+          width: 84px;
+        }
+        .city {
+          width: 395px;
+          bottom: 6px;
+        }
+        .bio {
+          font-size: 14px;
+          margin: 10px auto 14px;
+        }
+        footer {
+          margin-top: 6px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        nav a {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg
+          class="city"
+          aria-hidden="true"
+          viewBox="0 0 640 200"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.25"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
+          <circle cx="220" cy="75" r="33" fill="#f0dec3" stroke="none" />
+          <g opacity=".7">
+            <path d="M78 62h24m-7-6h42m-3 0h13M261 89h39m-22-6h38m33-31h35m-10 5h27M475 85h30m-10-5h22M67 100h36" />
+            <path stroke-width="1.7" d="M254 51q5-1 8 4 1-5 8-7m9-10q4-1 7 3 2-5 7-5m48 37q5 0 8 4 1-5 7-6" />
+          </g>
+          <path
+            fill="#e4eae1"
+            stroke="none"
+            d="M10 165v-30h11v-15h9v13h7v-22h16v28h8v-9h12v8h13v-23h16v20h18v-10h14v12h30v-6h16v9h7v-28h11v10h11v-15h14v14h8v-21h15v37h7v-14h9v-11h8v-6h6v28h12v-22h28v-8h23v12h23v-12h7l8-24 7 24h7v27h14v-12h12v-16h15v28h15v-24h11v17h16v-15h6v-8h9v15h13v-11h11v25h15v-5h10v-7h9v-12h11v22h22v-26h10v14h9v-9h9v14h23v35Z"
+          />
+          <g transform="translate(160 106)" opacity=".9">
+            <circle r="46" />
+            <circle r="43" />
+            <defs>
+              <g id="spoke">
+                <path stroke-width=".55" d="M0 0L0 -45" />
+                <rect x="-2.3" y="-50" width="4.6" height="3.5" rx="1.7" fill="#f7f6f2" />
+              </g>
+            </defs>
+            <use href="#spoke" transform="rotate(0)" />
+            <use href="#spoke" transform="rotate(15)" />
+            <use href="#spoke" transform="rotate(30)" />
+            <use href="#spoke" transform="rotate(45)" />
+            <use href="#spoke" transform="rotate(60)" />
+            <use href="#spoke" transform="rotate(75)" />
+            <use href="#spoke" transform="rotate(90)" />
+            <use href="#spoke" transform="rotate(105)" />
+            <use href="#spoke" transform="rotate(120)" />
+            <use href="#spoke" transform="rotate(135)" />
+            <use href="#spoke" transform="rotate(150)" />
+            <use href="#spoke" transform="rotate(165)" />
+            <use href="#spoke" transform="rotate(180)" />
+            <use href="#spoke" transform="rotate(195)" />
+            <use href="#spoke" transform="rotate(210)" />
+            <use href="#spoke" transform="rotate(225)" />
+            <use href="#spoke" transform="rotate(240)" />
+            <use href="#spoke" transform="rotate(255)" />
+            <use href="#spoke" transform="rotate(270)" />
+            <use href="#spoke" transform="rotate(285)" />
+            <use href="#spoke" transform="rotate(300)" />
+            <use href="#spoke" transform="rotate(315)" />
+            <use href="#spoke" transform="rotate(330)" />
+            <use href="#spoke" transform="rotate(345)" />
+            <path fill="#efefe7" d="M-16 57L0-4 16 57h-6L0 6-10 57Z" />
+            <circle r="4" fill="#d0dcd1" />
+          </g>
+          <g fill="#f7f6f2">
+            <path d="M4 164v-16h43v-7h30v7h47v-6h25v6h77v-6h22v6h46v18H4Z" />
+            <path d="M16 165q15-29 41 0m9 0q24-29 54 0m9 0q22-29 54 0m9 0q20-29 54 0m8 0q18-29 47 0M0 151h297" />
+            <path
+              d="M358 164v-13h18v-14h10v-8h7v8h18v-12h7v40ZM451 164v-36l12-10 10 4 8-4 10 4 10-4 10 4 10-4 10 4 10-4 19 12v34Z"
+            />
+            <path d="M417 164V99h-2v-5h3V70h-2v-3h3l6-16v-6l5-18 5 18v6l6 16h3v3h-2v24h3v5h-2v65Z" />
+            <path
+              d="M430 27V15m-5 34h10m-11 5h12m-17 13h22m-24 5h25m-25 22h25m-25 6h25M424 66l4-12m2 12V54m6 12-4-12m-11 50v56m4-56v56m5-56v56m5-56v56m4-56v56"
+            />
+            <circle cx="430" cy="83" r="9" />
+            <path d="M430 77v6l5 2M451 128h109m-109 21h109m-86-27v42m29-42v42m29-42v42" />
+            <path d="M464 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M472 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M480 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M488 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M496 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M504 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M512 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M520 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M528 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M536 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M544 146v-10q2-5 4 0v10m-4 14v-8q2-4 4 0v8" />
+            <path d="M447 165v-48l4-8 4 8v48m34 0v-48l4-8 4 8v48m51 0v-48l4-8 4 8v48m3-1v-31h22v-12h19v24h40" />
+          </g>
+          <path
+            d="M0 165h640M53 170h107m24 0h34m-82 6h42m-78 6h29m44 3h32m243-15h87m-138 0h32m101 6h59m-162 2h37m-22 6h37m16 4h22M72 176h34m103 0h25m254 0h18m-110 9h13"
+            opacity=".76"
+          />
+        </svg>
+        <img class="portrait" src="../rahul.png" alt="" />
+      </header>
+      <h1>Rahul Verma</h1>
+      <div class="place">
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="8" cy="8" r="6.7" />
+          <path d="M8 4v4l3 1.5" /></svg
+        >London, UK <span id="sep" hidden>·</span> <time aria-label="Current time in London"></time>
+      </div>
+      <p class="bio">Technology · Travel · Anime</p>
+      <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+        <symbol id="go" viewBox="0 0 24 24">
+          <path
+            d="M5 19 19 5M6 5h13v13"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+          />
+        </symbol>
+      </svg>
+      <nav aria-label="Social profiles">
+        <a href="https://www.instagram.com/rahulbits_/" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 32 32" class="icon">
+            <defs>
+              <radialGradient id="insta" cx=".12" cy="1.1" r="1.23">
+                <stop stop-color="#ffdf59" />
+                <stop offset=".24" stop-color="#ff8a1a" />
+                <stop offset=".52" stop-color="#ff2958" />
+                <stop offset=".78" stop-color="#cc1bb4" />
+                <stop offset="1" stop-color="#6747d9" />
+              </radialGradient>
+            </defs>
+            <rect width="32" height="32" rx="8.5" fill="url(#insta)" />
+            <g fill="none" stroke="white" stroke-width="2">
+              <rect x="5.5" y="5.5" width="21" height="21" rx="6.2" />
+              <circle cx="16" cy="16" r="5.2" />
+            </g>
+            <circle cx="22.4" cy="9.7" r="1.35" fill="white" />
+          </svg>
+          <span><strong>Instagram</strong><small>DM me at @rahulbits_</small></span
+          ><svg class="arrow" aria-hidden="true"><use href="#go" /></svg
+        ></a>
+        <a href="https://www.linkedin.com/in/1rv" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="5" fill="#0a66c2" />
+            <circle cx="7.7" cy="8" r="2.7" fill="white" />
+            <path
+              fill="white"
+              d="M5.4 12.4H10V27H5.4ZM13.1 12.4h4.35v2h.09c.65-1.19 2.16-2.45 4.43-2.45 4.72 0 5.59 3.04 5.59 7V27h-4.58v-7.11c0-1.7-.02-3.88-2.36-3.88s-2.93 1.85-2.93 3.76V27h-4.59Z"
+            />
+          </svg>
+          <span><strong>LinkedIn</strong><small>Let’s talk about work</small></span
+          ><svg class="arrow" aria-hidden="true"><use href="#go" /></svg
+        ></a>
+        <a href="https://github.com/rahul2999" target="_blank" rel="noopener noreferrer">
+          <img class="icon" src="../brands/github.svg" alt="" />
+          <span><strong>GitHub</strong><small>Explore my projects</small></span
+          ><svg class="arrow" aria-hidden="true"><use href="#go" /></svg
+        ></a>
+      </nav>
+      <footer>
+        <a href="https://rahulbits.com/"
+          ><svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.45"
+          >
+            <circle cx="10" cy="10" r="8.5" />
+            <ellipse cx="10" cy="10" rx="3.65" ry="8.5" />
+            <path d="M1.5 10h17" /></svg
+          >rahulbits.com</a
+        >
+      </footer>
+    </main>
+    <script>
+      const london = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      });
+      const clock = document.querySelector("time");
+      let timer;
+      function tick() {
+        clearTimeout(timer);
+        const now = new Date();
+        clock.dateTime = now.toISOString();
+        clock.textContent = london.format(now);
+        document.querySelector("#sep").hidden = false;
+        timer = setTimeout(tick, 1000 - now.getMilliseconds());
+      }
+      tick();
+      window.addEventListener("pageshow", tick);
+      document.addEventListener("visibilitychange", tick);
+    </script>
+  </body>
+</html>

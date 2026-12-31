@@ -14,7 +14,7 @@ from urllib.parse import urljoin, urlsplit
 from xml.etree.ElementTree import TreeBuilder
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_FILES = ("index.html", "CNAME", "brands", "rahul.png", "favicon.ico")
+PUBLIC_FILES = ("index.html", "CNAME", "brands", "links", "rahul.png", "favicon.ico")
 BASE = "https://rahulbits.com/"
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 
