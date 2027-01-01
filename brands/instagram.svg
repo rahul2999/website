@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <radialGradient id="insta" cx=".12" cy="1.1" r="1.23">
+      <stop stop-color="#ffdf59" />
+      <stop offset=".24" stop-color="#ff8a1a" />
+      <stop offset=".52" stop-color="#ff2958" />
+      <stop offset=".78" stop-color="#cc1bb4" />
+      <stop offset="1" stop-color="#6747d9" />
+    </radialGradient>
+  </defs>
+  <rect width="32" height="32" rx="8.5" fill="url(#insta)" />
+  <g fill="none" stroke="white" stroke-width="2">
+    <rect x="5.5" y="5.5" width="21" height="21" rx="6.2" />
+    <circle cx="16" cy="16" r="5.2" />
+  </g>
+  <circle cx="22.4" cy="9.7" r="1.35" fill="white" />
+</svg>

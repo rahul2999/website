@@ -256,6 +256,12 @@
           font-size: 14px;
           margin: 10px auto 14px;
         }
+        nav {
+          gap: 6px;
+        }
+        nav a {
+          padding-block: 7px;
+        }
         footer {
           margin-top: 6px;
         }
@@ -378,25 +384,9 @@
           />
         </symbol>
       </svg>
-      <nav aria-label="Social profiles">
+      <nav aria-label="Contact and social profiles">
         <a href="https://www.instagram.com/rahulbits_/" target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true" viewBox="0 0 32 32" class="icon">
-            <defs>
-              <radialGradient id="insta" cx=".12" cy="1.1" r="1.23">
-                <stop stop-color="#ffdf59" />
-                <stop offset=".24" stop-color="#ff8a1a" />
-                <stop offset=".52" stop-color="#ff2958" />
-                <stop offset=".78" stop-color="#cc1bb4" />
-                <stop offset="1" stop-color="#6747d9" />
-              </radialGradient>
-            </defs>
-            <rect width="32" height="32" rx="8.5" fill="url(#insta)" />
-            <g fill="none" stroke="white" stroke-width="2">
-              <rect x="5.5" y="5.5" width="21" height="21" rx="6.2" />
-              <circle cx="16" cy="16" r="5.2" />
-            </g>
-            <circle cx="22.4" cy="9.7" r="1.35" fill="white" />
-          </svg>
+          <img class="icon" src="../brands/instagram.svg" alt="" />
           <span><strong>Instagram</strong><small>DM me at @rahulbits_</small></span
           ><svg class="arrow" aria-hidden="true"><use href="#go" /></svg
         ></a>
@@ -417,6 +407,17 @@
           <span><strong>GitHub</strong><small>Explore my projects</small></span
           ><svg class="arrow" aria-hidden="true"><use href="#go" /></svg
         ></a>
+        <a href="mailto:info@rahulbits.com">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="7" fill="var(--green)" />
+            <g fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round">
+              <rect x="5" y="8" width="22" height="16" rx="2.5" />
+              <path d="M6 9.5 16 17l10-7.5" />
+            </g>
+          </svg>
+          <span><strong>Email</strong><small>info@rahulbits.com</small></span>
+          <svg class="arrow" aria-hidden="true"><use href="#go" /></svg>
+        </a>
       </nav>
       <footer>
         <a href="https://rahulbits.com/"
