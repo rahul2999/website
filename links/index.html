@@ -8,7 +8,7 @@
     <link rel="canonical" href="https://rahulbits.com/links/" />
     <link rel="icon" href="../favicon.ico" />
     <meta property="og:title" content="Rahul Verma · Links" />
-    <meta property="og:description" content="Technology · Travel · Anime" />
+    <meta property="og:description" content="Find Rahul Verma on Instagram, LinkedIn and GitHub." />
     <meta property="og:image" content="https://rahulbits.com/rahul.png" />
     <meta property="og:url" content="https://rahulbits.com/links/" />
     <title>Rahul Verma · Links</title>
@@ -99,8 +99,20 @@
         font-size: 16px;
         letter-spacing: -0.018em;
         line-height: 1.52;
-        max-width: min(92vw, 370px);
-        text-wrap: balance;
+      }
+      .bio a {
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        padding-block: 2px;
+        font-size: 0.92em;
+        color: var(--green);
+        text-decoration: underline;
+        text-decoration-color: #93a99a;
+        text-underline-offset: 0.22em;
+      }
+      .bio a:hover {
+        text-decoration-color: currentColor;
       }
       nav {
         width: var(--width);
@@ -371,7 +383,9 @@
           <path d="M8 4v4l3 1.5" /></svg
         >London, UK <span id="sep" hidden>·</span> <time aria-label="Current time in London"></time>
       </div>
-      <p class="bio">Technology · Travel · Anime</p>
+      <p class="bio">
+        <a href="mailto:info@rahulbits.com">info@rahulbits.com</a>
+      </p>
       <svg aria-hidden="true" width="0" height="0" style="position: absolute">
         <symbol id="go" viewBox="0 0 24 24">
           <path
@@ -384,7 +398,7 @@
           />
         </symbol>
       </svg>
-      <nav aria-label="Contact and social profiles">
+      <nav aria-label="Social profiles">
         <a href="https://www.instagram.com/rahulbits_/" target="_blank" rel="noopener noreferrer">
           <img class="icon" src="../brands/instagram.svg" alt="" />
           <span><strong>Instagram</strong><small>DM me at @rahulbits_</small></span
@@ -407,17 +421,6 @@
           <span><strong>GitHub</strong><small>Explore my projects</small></span
           ><svg class="arrow" aria-hidden="true"><use href="#go" /></svg
         ></a>
-        <a href="mailto:info@rahulbits.com">
-          <svg class="icon" aria-hidden="true" viewBox="0 0 32 32">
-            <rect width="32" height="32" rx="7" fill="var(--green)" />
-            <g fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round">
-              <rect x="5" y="8" width="22" height="16" rx="2.5" />
-              <path d="M6 9.5 16 17l10-7.5" />
-            </g>
-          </svg>
-          <span><strong>Email</strong><small>info@rahulbits.com</small></span>
-          <svg class="arrow" aria-hidden="true"><use href="#go" /></svg>
-        </a>
       </nav>
       <footer>
         <a href="https://rahulbits.com/"
