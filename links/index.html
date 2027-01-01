@@ -283,9 +283,75 @@
           transition: none;
         }
       }
+      .share-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 14px;
+        font: 600 14px system-ui, sans-serif;
+        cursor: pointer;
+        color: var(--green);
+        border: 1px solid var(--line);
+        background: #fffefb;
+        border-radius: 12px;
+      }
+      .share-button:hover { background: #eef3ed; }
+      .share-button:focus-visible, #share-url:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+      .share-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      #open-share {
+        position: absolute;
+        top: max(18px, env(safe-area-inset-top));
+        right: max(18px, 50% - 320px);
+        z-index: 1;
+        width: 44px;
+        padding: 0;
+        border-radius: 50%;
+        box-shadow: 0 2px 5px #23342a08;
+      }
+      @media (max-height: 730px) {
+        #open-share { top: 10px; right: max(10px, 50% - 320px); }
+      }
+      #share { width: min(380px, 100% - 32px); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; background: var(--paper); padding: 22px; text-align: left; box-shadow: 0 10px 48px #15261c21; }
+      #share::backdrop { background: #12221852; backdrop-filter: blur(3px); }
+      #share h2 { font-size: 21px; letter-spacing: -.04em; margin: 0 32px 16px 0; }
+      #close-share { position: absolute; right: 10px; top: 14px; width: 44px; padding: 0; background: transparent; border: 0; }
+      #share-url { width: 100%; border: 1px solid var(--line); background: #fffefb; padding: 12px; border-radius: 10px; font: 16px system-ui, sans-serif; color: var(--ink); }
+      .share-actions { display: flex; gap: 10px; margin-top: 14px; }
+      .share-actions > * { flex: 1 1 0; padding: 0 6px; }
+      #copy-link { color: white; background: var(--green); border-color: var(--green); }
+      #copy-link:hover { background: var(--ink); }
+      #feedback { font-size: 14px; color: var(--green); margin: 12px 0 0; }
+      #feedback:empty, .share-button[hidden] { display: none; }
     </style>
   </head>
   <body>
+    <button id="open-share" class="share-button" type="button" aria-label="Share this page" title="Share this page" aria-haspopup="dialog" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6.5 10H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1.5"/></svg>
+    </button>
+    <dialog id="share" aria-labelledby="share-title">
+      <h2 id="share-title">Share this page</h2>
+      <button id="close-share" type="button" class="share-button" aria-label="Close">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <input id="share-url" aria-label="Page URL" readonly />
+      <div class="share-actions">
+        <button id="copy-link" class="share-button" type="button" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg>
+          Copy link
+        </button>
+        <button id="share-via" class="share-button" type="button" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6.5 10H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1.5"/></svg>
+          Share via…
+        </button>
+        <a id="email-link" class="share-button" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+          Email
+        </a>
+      </div>
+      <p id="feedback" role="status"></p>
+    </dialog>
     <main>
       <header>
         <svg
@@ -460,6 +526,52 @@
       tick();
       window.addEventListener("pageshow", tick);
       document.addEventListener("visibilitychange", tick);
+
+      const share = document.querySelector("#share");
+      const openShare = document.querySelector("#open-share");
+      const urlField = document.querySelector("#share-url");
+      const via = document.querySelector("#share-via");
+      const email = document.querySelector("#email-link");
+      const feedback = document.querySelector("#feedback");
+      const url = document.querySelector('link[rel="canonical"]').href;
+      const data = { title: document.title, url };
+      urlField.value = url;
+      email.href = "mailto:?subject=" + encodeURIComponent(document.title) + "&body=" + encodeURIComponent(url);
+      via.hidden = !navigator.share || (navigator.canShare && !navigator.canShare(data));
+      email.hidden = !via.hidden;
+      openShare.hidden = false;
+      openShare.onclick = () => {
+        feedback.textContent = "";
+        share.showModal();
+      };
+      document.querySelector("#close-share").onclick = () => share.close();
+      share.onclick = (event) => {
+        if (event.target !== share) return;
+        const box = share.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) share.close();
+      };
+      urlField.onclick = () => urlField.select();
+      document.querySelector("#copy-link").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          feedback.textContent = "Link copied!";
+        } catch {
+          urlField.focus();
+          urlField.select();
+          feedback.textContent = "Link selected. Choose Copy on your device.";
+        }
+      };
+      via.onclick = async () => {
+        try {
+          await navigator.share(data);
+          share.close();
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            feedback.textContent = "Sharing unavailable. Copy the link instead.";
+          }
+        }
+      };
     </script>
   </body>
 </html>
